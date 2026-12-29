@@ -15,3 +15,9 @@ json_text = json.dumps(payload)
 print(json_text)
 body = json_text.encode("utf-8")
 print(body)
+
+headers = {
+"X-Treg-Token": token,
+"Content-Type": "application/json"
+}
+print(list(headers))

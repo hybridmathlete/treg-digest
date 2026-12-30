@@ -28,6 +28,19 @@ with urllib.request.urlopen(req, timeout=30) as resp:
     print("status:", resp.status)
     text = resp.read().decode("utf-8")
     print(text[:500])
+    result = json.loads(text)
+    print(list(result))
+    print(type(result["rows"]))
+    print(len(result["rows"]))
+    print(list(result["rows"][0]))
+
+    row = result["rows"][0]
+    print(row["title"])
+    print(row["channel"], row["length_s"], row["views"])
+    print(row["description"][:300])
+    print(len(row["text"]))
+    print(type(row["segments"]), len(row["segments"])) 
+    print(row["segments"][0])
 
 
 

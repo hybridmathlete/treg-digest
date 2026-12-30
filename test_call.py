@@ -1,5 +1,6 @@
 import os
 import json
+import urllib.request
 
 token = os.environ["TREG_TOKEN"]
 
@@ -21,3 +22,13 @@ headers = {
 "Content-Type": "application/json"
 }
 print(list(headers))
+
+req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+with urllib.request.urlopen(req, timeout=30) as resp:
+    print("status:", resp.status)
+    text = resp.read().decode("utf-8")
+    print(text[:500])
+
+
+
+

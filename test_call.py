@@ -1,6 +1,7 @@
 import os
 import json
 import urllib.request
+import urllib.error
 
 token = os.environ["TREG_TOKEN"]
 
@@ -8,40 +9,35 @@ if not token:
     raise SystemExit("TREG_TOKEN is empty")    
 tool_id = "crawl4ai.youtube.video.captions:free"
 url = f"https://treg.to/call/{tool_id}"
-print(url)
-
-payload = {"video": "-SsAwIkW9rI"}
-print(payload)
-json_text = json.dumps(payload)
-print(json_text)
-body = json_text.encode("utf-8")
-print(body)
 
 headers = {
 "X-Treg-Token": token,
 "Content-Type": "application/json"
 }
-print(list(headers))
 
-req = urllib.request.Request(url, data=body, headers=headers, method="POST")
-with urllib.request.urlopen(req, timeout=30) as resp:
-    print("status:", resp.status)
-    text = resp.read().decode("utf-8")
-    print(text[:500])
-    result = json.loads(text)
-    print(list(result))
-    print(type(result["rows"]))
-    print(len(result["rows"]))
-    print(list(result["rows"][0]))
+def get_transcript(video_id):
+    payload = {"video": video_id}
+    json_text = json.dumps(payload)
+    body = json_text.encode("utf-8")
+    req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+    try: 
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            text = resp.read().decode("utf-8")
+            result = json.loads(text)
+            state = resp.headers.get("X-Treg-Result-State")
+            rows = result["rows"]
+            if state == "empty" or not rows:
+                return None
+            return rows[0]
+    except urllib.error.HTTPError as e:
+        print(e.code)
+        print(e.read().decode("utf-8")[:500])
 
-    row = result["rows"][0]
+row = get_transcript("-SsAwIkW9rI")
+if row is None:
+    print("no transcript")
+else: 
     print(row["title"])
-    print(row["channel"], row["length_s"], row["views"])
-    print(row["description"][:300])
-    print(len(row["text"]))
-    print(type(row["segments"]), len(row["segments"])) 
-    print(row["segments"][0])
-
 
 
 

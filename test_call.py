@@ -4,15 +4,13 @@ import urllib.request
 import urllib.error
 
 token = os.environ["TREG_TOKEN"]
-
 if not token:
     raise SystemExit("TREG_TOKEN is empty")    
 tool_id = "crawl4ai.youtube.video.captions:free"
 url = f"https://treg.to/call/{tool_id}"
-
 headers = {
-"X-Treg-Token": token,
-"Content-Type": "application/json"
+    "X-Treg-Token": token,
+    "Content-Type": "application/json"
 }
 
 def get_transcript(video_id):
@@ -32,6 +30,7 @@ def get_transcript(video_id):
     except urllib.error.HTTPError as e:
         print(e.code)
         print(e.read().decode("utf-8")[:500])
+        raise
 
 row = get_transcript("-SsAwIkW9rI")
 if row is None:

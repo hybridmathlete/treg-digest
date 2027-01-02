@@ -39,4 +39,6 @@ else:
     print(row["title"])
 
 
-
+video_ids = ["-SsAwIkW9rI", "dQw4w9WgXcQ", "NtSmRm-zjrg"]
+for video_id in video_ids:
+    print(video_id)

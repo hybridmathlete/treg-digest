@@ -32,13 +32,13 @@ def get_transcript(video_id):
         print(e.read().decode("utf-8")[:500])
         raise
 
-row = get_transcript("-SsAwIkW9rI")
-if row is None:
-    print("no transcript")
-else: 
-    print(row["title"])
-
-
 video_ids = ["-SsAwIkW9rI", "dQw4w9WgXcQ", "NtSmRm-zjrg"]
 for video_id in video_ids:
-    print(video_id)
+    try:
+        row = get_transcript(video_id)
+        if row is None:
+            print(video_id, "no transcript")
+        else:
+            print(row["channel"], "-", row["title"])
+    except urllib.error.HTTPError:
+        print(video_id, "failed")
